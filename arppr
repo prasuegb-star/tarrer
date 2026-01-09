@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մասնագիտական Տարրերք</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fire: #e74c3c;
+            --fire-light: #f89484;
+            --water: #3498db;
+            --water-light: #85c1e9;
+            --air: #9b59b6;
+            --air-light: #c39bd3;
+            --earth: #2ecc71;
+            --earth-light: #82e0aa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 650px;
+            width: 100%;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            color: var(--gray);
+            margin-bottom: 35px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .option-container {
+            text-align: left;
+            margin-bottom: 12px;
+            padding: 18px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, rgba(155, 89, 182, 0.1), rgba(52, 152, 219, 0.1));
+            transition: width 0.3s ease;
+            z-index: 0;
+        }
+
+        .option-container:hover::before {
+            width: 100%;
+        }
+
+        .option-container:hover {
+            border-color: #9b59b6;
+            transform: translateX(5px);
+        }
+
+        .option-container.selected {
+            border-color: #9b59b6;
+            background: linear-gradient(90deg, rgba(155, 89, 182, 0.15), rgba(52, 152, 219, 0.15));
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 15px;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #9b59b6;
+            z-index: 1;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 15px;
+            color: var(--dark);
+            z-index: 1;
+            position: relative;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 25px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-next:active {
+            transform: translateY(0);
+        }
+
+        #result-display {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .element-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .element-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .profession-box {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 16px;
+            margin: 25px 0;
+        }
+
+        .profession-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profession-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .branches {
+            color: #555;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background: #e8e8e8;
+            height: 6px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .question-number {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        h3 {
+            color: var(--dark);
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .intro-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 30px 25px; }
+            h1 { font-size: 26px; }
+            .element-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="intro">
+        <div class="intro-icon">🔮</div>
+        <h1>Ո՞րն է քո տարրերքը</h1>
+        <p class="subtitle">Բացահայտիր քո մասնագիտական ուղղությունը ըստ բնավորության և աշխատանքային ոճի։ Պատասխանիր հարցերին անկեղծ և ընտրիր այն տարբերակները, որոնք ամենաշատն են ձեզ բնորոշ։</p>
+        <button class="btn-next" onclick="startQuiz()">Սկսել թեստը ✨</button>
+    </div>
+
+    <div id="quiz" style="display: none;">
+        <div class="question-number" id="question-number"></div>
+        <div class="progress-container"><div class="progress-bar" id="progress"></div></div>
+        <h3 id="question-text"></h3>
+        <div id="options-box"></div>
+        <button class="btn-next" onclick="processAnswers()">Հաջորդը →</button>
+    </div>
+
+    <div id="result-display">
+        <div class="element-icon" id="element-icon"></div>
+        <div class="element-title" id="final-element"></div>
+        <div class="profession-box">
+            <div class="profession-label">Քո մասնագիտությունը</div>
+            <div class="profession-value" id="final-profession"></div>
+        </div>
+        <div class="branches" id="final-branches"></div>
+        <button class="btn-next" onclick="location.reload()">Անցնել նորից 🔄</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            q: "Ինչպե՞ս եք նախընտրում լուծել խնդիրները:",
+            options: [
+                { text: "Արագ, կտրուկ և առաջնորդելով ուրիշներին", type: "fire" },
+                { text: "Հանգիստ, վերլուծելով բոլոր թվերն ու փաստերը", type: "water" },
+                { text: "Ստեղծագործաբար և նոր գաղափարներ տարածելով", type: "air" },
+                { text: "Կայուն, հետևողական և կանոններով", type: "earth" }
+            ]
+        },
+        {
+            q: "Ո՞ր միջավայրում եք ձեզ լավ զգում:",
+            options: [
+                { text: "Այնտեղ, որտեղ ես եմ որոշում կայացնողը", type: "fire" },
+                { text: "Ֆինանսական հոսքերի և հաշվարկների մեջ", type: "water" },
+                { text: "Մարդկանց հետ շփվելիս և գովազդելիս", type: "air" },
+                { text: "Հանգիստ գրասենյակում՝ փաստաթղթերի հետ", type: "earth" }
+            ]
+        },
+        {
+            q: "Ի՞նչ է ձեզ ամենաշատ դուր գալիս աշխատանքում:",
+            options: [
+                { text: "Խթանել թիմին և տեսնել արդյունքները", type: "fire" },
+                { text: "Վերլուծել տվյալները և կանխատեսել հեռանկարները", type: "water" },
+                { text: "Նոր գաղափարներ առաջ քաշել և համոզել մարդկանց", type: "air" },
+                { text: "Ամեն ինչ կարգավորել և համակարգել", type: "earth" }
+            ]
+        },
+        {
+            q: "Ինչպիսի՞ն է ձեր աշխատանքային ռիթմը:",
+            options: [
+                { text: "Ինտենսիվ, բազմագործառնական և դինամիկ", type: "fire" },
+                { text: "Մտածված, վերլուծական և ռազմավարական", type: "water" },
+                { text: "Ճկուն, կոմունիկատիվ և ինսպիրացիոն", type: "air" },
+                { text: "Կանոնավոր, հետևողական և մանրակրկիտ", type: "earth" }
+            ]
+        },
+        {
+            q: "Ի՞նչ տեսակի արդյունք ձեզ բավարարություն է տալիս:",
+            options: [
+                { text: "Հասնել նպատակներին և գերազանցել սպասելիքները", type: "fire" },
+                { text: "Ճիշտ հաշվարկներ և շահութաբեր որոշումներ", type: "water" },
+                { text: "Հաջող արշավներ և ապրանքանիշի ճանաչում", type: "air" },
+                { text: "Կատարյալ պլանավորում և անխափան աշխատանք", type: "earth" }
+            ]
+        }
+    ];
+
+    const elementInfo = {
+        fire: { 
+            name: "ԿՐԱԿ 🔥", 
+            icon: "🔥",
+            prof: "Կառավարում (Management)", 
+            branches: "Ենթաճյուղեր՝ CEO, Նախագծերի կառավարիչ, HR տնօրեն, Ճգնաժամային մենեջեր, Գործարար զարգացման տնօրեն",
+            color: "#e74c3c"
+        },
+        water: { 
+            name: "ՋՈՒՐ 💧", 
+            icon: "💧",
+            prof: "Ֆինանսներ", 
+            branches: "Ենթաճյուղեր՝ Ֆինանսական վերլուծաբան, Ներդրումային խորհրդատու, Բանկային գործ, Ռիսկերի կառավարիչ, CFO",
+            color: "#3498db"
+        },
+        air: { 
+            name: "ՕԴ 💨", 
+            icon: "💨",
+            prof: "Մարքեթինգ", 
+            branches: "Ենթաճյուղեր՝ SMM մասնագետ, PR մենեջեր, Կրեատիվ դիրեկտոր, Copywriter, Բրենդ մենեջեր, Կոնթենթ ստեղծող",
+            color: "#9b59b6"
+        },
+        earth: { 
+            name: "ՀՈՂ 🌿", 
+            icon: "🌿",
+            prof: "Հաշվապահություն", 
+            branches: "Ենթաճյուղեր՝ Գլխավոր հաշվապահ, Աուդիտոր, Հարկային խորհրդատու, Տվյալների մասնագետ, Ֆինանսական վերահսկիչ",
+            color: "#2ecc71"
+        }
+    };
+
+    let currentIdx = 0;
+    let totalScores = { fire: 0, water: 0, air: 0, earth: 0 };
+
+    function startQuiz() {
+        document.getElementById('intro').style.display = 'none';
+        document.getElementById('quiz').style.display = 'block';
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const q = quizData[currentIdx];
+        document.getElementById('question-number').innerText = `Հարց ${currentIdx + 1} / ${quizData.length}`;
+        document.getElementById('question-text').innerText = q.q;
+        const box = document.getElementById('options-box');
+        box.innerHTML = '';
+
+        q.options.forEach((opt, i) => {
+            const optDiv = document.createElement('label');
+            optDiv.className = 'option-container';
+            optDiv.innerHTML = `
+                <input type="checkbox" value="${opt.type}" class="quiz-check">
+                <span class="option-text">${opt.text}</span>
+            `;
+            
+            optDiv.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'INPUT') {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                }
+                updateSelection();
+            });
+            
+            box.appendChild(optDiv);
+        });
+        
+        document.getElementById('progress').style.width = ((currentIdx / quizData.length) * 100) + '%';
+    }
+
+    function updateSelection() {
+        document.querySelectorAll('.option-container').forEach(container => {
+            const checkbox = container.querySelector('input[type="checkbox"]');
+            if (checkbox.checked) {
+                container.classList.add('selected');
+            } else {
+                container.classList.remove('selected');
+            }
+        });
+    }
+
+    function processAnswers() {
+        const selected = document.querySelectorAll('.quiz-check:checked');
+        if (selected.length === 0) {
+            alert("Խնդրում ենք նշել առնվազն մեկ տարբերակ ✓");
+            return;
+        }
+
+        selected.forEach(input => {
+            totalScores[input.value]++;
+        });
+
+        currentIdx++;
+        if (currentIdx < quizData.length) {
+            loadQuestion();
+        } else {
+            showFinalResult();
+        }
+    }
+
+    function showFinalResult() {
+        document.getElementById('quiz').style.display = 'none';
+        const resDiv = document.getElementById('result-display');
+        resDiv.style.display = 'block';
+
+        const winner = Object.keys(totalScores).reduce((a, b) => totalScores[a] > totalScores[b] ? a : b);
+        const info = elementInfo[winner];
+
+        document.getElementById('element-icon').innerText = info.icon;
+        
+        const elTitle = document.getElementById('final-element');
+        elTitle.innerText = info.name;
+        elTitle.style.color = info.color;
+
+        document.getElementById('final-profession').innerText = info.prof;
+        document.getElementById('final-profession').style.color = info.color;
+        
+        const branchesDiv = document.getElementById('final-branches');
+        branchesDiv.innerText = info.branches;
+        branchesDiv.style.borderLeftColor = info.color;
+    }
+</script>
+
+</body>
+</html>
